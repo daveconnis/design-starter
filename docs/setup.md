@@ -4,15 +4,7 @@
 
 ## One-time machine setup
 
-Add the alias to your shell profile (`~/.zshrc` or `~/.bashrc`):
-
-```bash
-alias design-init="bash /Users/imaginationstation/Github/tools/design-starter/scripts/integrate.sh"
-```
-
-Reload: `source ~/.zshrc`
-
-Also install the Figma MCP plugin (one-time, global):
+Install the Figma MCP plugin (one-time, global):
 
 ```bash
 claude plugin install figma@claude-plugins-official
@@ -22,7 +14,31 @@ claude plugin install figma@claude-plugins-official
 
 ## Starting a new project
 
-### 1. Run design-init from the project root
+### Path A — GitHub template (primary)
+
+1. Go to [github.com/daveconnis/design-starter](https://github.com/daveconnis/design-starter) and click **Use this template → Create a new repository**.
+2. Clone your new repo and open it in Claude.
+3. Create `.design-starter-path` in the project root pointing to your local tools repo:
+   ```
+   /Users/yourname/Github/tools/design-starter
+   ```
+   Cross-project search (`ui-context`, `ui-promote`) won't work without it.
+4. Update the `agentation-install.sh` path in the **Agentation setup** section below to match your machine.
+5. Fill in the **Project overrides** table in `CLAUDE.md` — Figma URLs and any defaults that differ.
+
+---
+
+### Path B — Integrating into an existing project (design-init)
+
+Add the alias to your shell profile (`~/.zshrc` or `~/.bashrc`):
+
+```bash
+alias design-init="bash /Users/imaginationstation/Github/tools/design-starter/scripts/integrate.sh"
+```
+
+Reload: `source ~/.zshrc`
+
+Then from your project root:
 
 ```bash
 design-init
@@ -30,19 +46,10 @@ design-init
 
 This copies the skill chain, house primitives, token layer, and CLAUDE.md into the project and registers it.
 
-### 2. Merge CLAUDE.md (if your project already has one)
-
 If the script skipped CLAUDE.md because one already existed, manually add:
 - The skills table from `design-starter/CLAUDE.md`
 - `@docs/design.md` under `## Always read before writing any UI`
 - A `## Project overrides` table with your Figma URLs and any defaults that differ
-
-### 3. Open Claude from inside the project root
-
-```bash
-cd /path/to/project
-claude
-```
 
 ---
 

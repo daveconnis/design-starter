@@ -4,6 +4,18 @@ Next.js 15 + Tailwind v4 starter. House primitives shaped by Untitled UI Figma d
 
 ---
 
+## After cloning from the GitHub template
+
+Create `.design-starter-path` in your project root pointing to wherever `tools/design-starter` lives on your machine. Cross-project search (`ui-context`, `ui-promote`) won't work without it.
+
+```
+/Users/yourname/Github/tools/design-starter
+```
+
+Then update the `agentation-install.sh` call in `docs/setup.md` to match that path.
+
+---
+
 ## What's installed
 
 **Framework**
